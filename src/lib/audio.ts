@@ -1,20 +1,5 @@
 import { lessonData as d, type Track, type TranscriptLine } from '../data/lessonData';
 
-/** Sentences missing a valid start/end timestamp for either track. */
-export function findMissingTimestamps(lines: TranscriptLine[] = d.transcript) {
-  const out: { sentenceIndex: number; lineId: string; missingTracks: Track[] }[] = [];
-  lines.forEach((line, idx) => {
-    const missing: Track[] = [];
-    const okN =
-      Number.isFinite(line.normalStart) && Number.isFinite(line.normalEnd) && line.normalEnd > line.normalStart;
-    const okS = Number.isFinite(line.slowStart) && Number.isFinite(line.slowEnd) && line.slowEnd > line.slowStart;
-    if (!okN) missing.push('normal');
-    if (!okS) missing.push('slow');
-    if (missing.length > 0) out.push({ sentenceIndex: idx, lineId: line.id, missingTracks: missing });
-  });
-  return out;
-}
-
 export function getSegment(line: TranscriptLine, track: Track): { start: number; end: number } | null {
   const start = track === 'slow' ? line.slowStart : line.normalStart;
   const end = track === 'slow' ? line.slowEnd : line.normalEnd;
